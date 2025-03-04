@@ -1,0 +1,106 @@
+{
+  "name": "otplib-repo",
+  "description": "HMAC-based (HOTP) and Time-based (TOTP) One-Time Password library",
+  "private": true,
+  "repository": "https://github.com/yeojz/otplib",
+  "author": "Gerald Yeo <contact@fusedthought.com>",
+  "license": "MIT",
+  "bugs": "https://github.com/yeojz/otplib/issues",
+  "homepage": "https://yeojz.otplib.dev",
+  "scripts": {
+    "ci:node8": "./scripts/ci-node8.sh",
+    "build:site": "./scripts/build-site.sh",
+    "build": "./scripts/build.sh",
+    "clean": "rimraf coverage packages/**/builds",
+    "format": "prettier --write \"{packages,scripts,configs,tests}/**/*.{ts,tsx,js,jsx,json,md,mdx}\"",
+    "lint": "tsc --noEmit",
+    "release:beta": " npx lerna publish from-package --contents builds --dist-tag next",
+    "release:stable": "npx lerna publish from-package --contents builds --dist-tag latest",
+    "setup": "./scripts/setup.sh",
+    "test:extras": "./scripts/test-extras.sh",
+    "test:runner": "jest --runInBand",
+    "test": "./scripts/test.sh",
+    "update:release-notes": "npx conventional-github-releaser -p angular",
+    "upload:coverage": "cat ./coverage/lcov.info | npx coveralls"
+  },
+  "keywords": [
+    "totp",
+    "hotp",
+    "otp",
+    "authenticator",
+    "one time password",
+    "google authenticator",
+    "authentication",
+    "2FA",
+    "2 factor",
+    "node",
+    "browser"
+  ],
+  "devDependencies": {
+    "@babel/core": "^7.7.7",
+    "@babel/plugin-transform-runtime": "^7.7.6",
+    "@babel/preset-env": "^7.7.7",
+    "@babel/preset-typescript": "^7.7.7",
+    "@babel/runtime": "^7.7.7",
+    "@rollup/plugin-commonjs": "^17.0.0",
+    "@rollup/plugin-node-resolve": "^7.1.1",
+    "@types/jest": "^26.0.0",
+    "@typescript-eslint/eslint-plugin": "^2.13.0",
+    "@typescript-eslint/parser": "^2.13.0",
+    "babel-jest": "^26.0.1",
+    "babel-loader": "^8.0.6",
+    "eslint": "^6.8.0",
+    "eslint-config-prettier": "^6.8.0",
+    "eslint-plugin-prettier": "^3.1.2",
+    "jest": "^25.1.0",
+    "lerna": "^3.19.0",
+    "prettier": "^2.0.1",
+    "puppeteer": "^7.0.1",
+    "rimraf": "^3.0.0",
+    "rollup": "^2.7.3",
+    "rollup-plugin-babel": "^4.3.3",
+    "rollup-plugin-cleanup": "^3.1.1",
+    "typescript": "^4.0.2",
+    "webpack": "^4.41.4",
+    "webpack-cli": "^4.0.0"
+  },
+  "jest": {
+    "collectCoverageFrom": [
+      "packages/**/*.{js,ts}",
+      "!**/node_modules/**",
+      "!packages/otplib-preset-browser/**",
+      "!**/builds/*",
+      "!**/externals/*",
+      "!**/extras/*",
+      "!**/tests/*"
+    ],
+    "coverageDirectory": "./coverage/",
+    "modulePathIgnorePatterns": [
+      "<rootDir>/.*/__mocks__",
+      "<rootDir>/packages/.*/builds"
+    ],
+    "resetMocks": true,
+    "setupFiles": [],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/builds/"
+    ],
+    "testURL": "http://localhost",
+    "moduleNameMapper": {
+      "@builds/(.*)$": "<rootDir>/packages/otplib-$1/builds",
+      "@otplib/(.*)$": "<rootDir>/packages/otplib-$1",
+      "@tests/(.*)$": "<rootDir>/tests/$1"
+    },
+    "transform": {
+      "^.+\\.(js|ts)$": [
+        "babel-jest",
+        {
+          "rootMode": "upward"
+        }
+      ]
+    }
+  },
+  "prettier": {
+    "singleQuote": true
+  }
+}
